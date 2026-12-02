@@ -1,5 +1,4 @@
 import streamlit as st
-import streamlit.components.v1 as components
 import time
 import io
 from pypdf import PdfReader
@@ -22,7 +21,7 @@ st.set_page_config(
 )
 
 st.title("🧠 Adaptive RAG with Dynamic Knowledge Graph Fusion")
-st.caption("Upload any .txt or .pdf documents to dynamically route between Dense Vector Search (FAISS) and Knowledge Graph Traversal (NetworkX)")
+st.caption("Upload any .txt or .pdf documents to dynamically route between Dense Vector Search (FAISS), Knowledge Graph Traversal (NetworkX), and Full-Corpus Scan")
 
 DEFAULT_CORPUS = """
 Tim Berners-Lee invented the World Wide Web in 1989 while working at CERN. 
@@ -30,6 +29,7 @@ He was advised by David Howell during his time at Oxford University.
 Geoffrey Hinton, who works at the University of Toronto, won the Turing Award in 2018.
 The capital of France is Paris, a major European city.
 """
+
 
 def extract_text_from_file(uploaded_file) -> str:
     """Extracts text safely from any PDF or TXT file using BytesIO buffering."""
@@ -50,6 +50,7 @@ def extract_text_from_file(uploaded_file) -> str:
     else:
         uploaded_file.seek(0)
         return uploaded_file.read().decode("utf-8")
+
 
 # --- SIDEBAR: UNIVERSAL DOCUMENT INGESTION & CONTROLS ---
 with st.sidebar:
@@ -142,19 +143,21 @@ if user_query:
         st.markdown(answer)
 
         if assigned_route == "GRAPH":
-            st.success(f"🔀 Routed to: `KNOWLEDGE GRAPH (GRAPH)` | ⏱️ {elapsed_time:.2f}s")
+            st.success(f"🔀 Routed to: `KNOWLEDGE GRAPH FUSION (GRAPH)` | ⏱️ {elapsed_time:.2f}s")
             with st.expander("🕸️ Interactive Cross-Document Knowledge Graph (Pyvis)", expanded=True):
                 st.caption("Drag nodes to inspect extracted relationships (Subject → Predicate → Object):")
                 graph_html = generate_graph_html(st.session_state.graph)
-                components.html(graph_html, height=420, scrolling=False)
+                st.iframe(graph_html, height=420)
+        elif assigned_route == "FULL_TEXT":
+            st.warning(f"🔀 Routed to: `FULL-CORPUS LEXICAL SCAN (FULL_TEXT)` | ⏱️ {elapsed_time:.2f}s")
         else:
             st.info(f"🔀 Routed to: `DENSE VECTOR STORE (VECTOR)` | ⏱️ {elapsed_time:.2f}s")
 
-        if compare_baseline and assigned_route == "GRAPH":
+        if compare_baseline and assigned_route in ("GRAPH", "FULL_TEXT"):
             with st.expander("🔍 Baseline Comparison: Adaptive RAG vs. Standard Vector RAG", expanded=True):
                 c1, c2 = st.columns(2)
                 with c1:
-                    st.markdown("#### ✅ Proposed Adaptive RAG (Graph)")
+                    st.markdown(f"#### ✅ Proposed Adaptive RAG ({assigned_route})")
                     st.write(answer)
                 with c2:
                     st.markdown("#### ❌ Baseline Vector RAG (Top-k FAISS)")

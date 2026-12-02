@@ -2,6 +2,7 @@ import os
 import warnings
 import logging
 from dotenv import load_dotenv
+import networkx as nx
 import tempfile
 from pyvis.network import Network
 
@@ -58,7 +59,7 @@ def execute_adaptive_rag(user_query: str, corpus_text: str, retriever, graph, ro
         context = f"=== FULL UPLOADED CORPUS ===\n{corpus_text}"
     else:
         # Dynamic Knowledge Graph + Dense Vector Fusion
-        graph_context = extract_graph_context(graph)
+        graph_context = extract_graph_context(graph, query=user_query)
         docs = retriever.invoke(user_query)
         vector_context = "\n\n".join([d.page_content.strip() for d in docs])
         context = (
@@ -96,29 +97,16 @@ def execute_vector_baseline(user_query: str, retriever) -> str:
 
 
 # --- PYVIS GRAPH HTML GENERATOR ---
-def generate_graph_html(graph) -> str:
-    """Converts a NetworkX graph into an interactive Pyvis HTML visualization string."""
-    net = Network(height="400px", width="100%", directed=True, bgcolor="#1e1e1e", font_color="white")
-
-    # Load NetworkX graph into Pyvis
+def generate_graph_html(graph: nx.DiGraph) -> str:
+    """Generates self-contained interactive PyVis HTML in memory (UTF-8 safe on Windows)."""
+    net = Network(
+        height="420px",
+        width="100%",
+        directed=True,
+        bgcolor="#ffffff",
+        font_color="#222222",
+        cdn_resources="in_line",
+    )
     net.from_nx(graph)
-
-    # Customize node & edge styling for visual clarity
-    for node in net.nodes:
-        node["shape"] = "dot"
-        node["size"] = 15
-        node["color"] = "#00d2ff"
-
-    for edge in net.edges:
-        edge["color"] = "#ff7675"
-        edge["font"] = {"size": 10, "align": "middle", "color": "#ffffff"}
-
-    net.toggle_physics(True)
-
-    # Save temporarily and return raw HTML string
-    with tempfile.NamedTemporaryFile(delete=False, suffix=".html") as tmp_file:
-        net.write_html(tmp_file.name)
-        with open(tmp_file.name, "r", encoding="utf-8") as f:
-            html_content = f.read()
-
-    return html_content
+    net.repulsion(node_distance=160, spring_length=160)
+    return net.generate_html()
