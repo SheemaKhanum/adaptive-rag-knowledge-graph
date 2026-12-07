@@ -1,4 +1,4 @@
-﻿# Environment variables & API keys (NEVER push .env)
+﻿# Environment variables & API keys 
 .env
 *.pyc
 *.html
