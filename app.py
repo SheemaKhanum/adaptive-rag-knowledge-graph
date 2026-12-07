@@ -1,6 +1,9 @@
 import streamlit as st
 import time
 import io
+import json
+import pandas as pd
+from kb_manager import save_knowledge_base, load_knowledge_base
 from pypdf import PdfReader
 from dotenv import load_dotenv
 
@@ -82,6 +85,33 @@ with st.sidebar:
         st.session_state.messages = []
         st.rerun()
 
+    st.divider()
+    st.header("🗄️ 3. Persistent Knowledge Base")
+    if st.button("💾 Save Current Graph as KB", use_container_width=True):
+        if "retriever" in st.session_state and "graph" in st.session_state:
+            path = save_knowledge_base(
+                st.session_state.retriever,
+                st.session_state.graph,
+                st.session_state.current_corpus,
+                kb_name="Clinical_Drug_Interaction_KB",
+            )
+            st.success(f"Saved KB to `{path}`")
+        else:
+            st.warning("Upload documents first!")
+
+    if st.button("📂 Load Saved Clinical KB", use_container_width=True):
+        ret, kg, saved_corpus = load_knowledge_base("Clinical_Drug_Interaction_KB")
+        if ret is not None:
+            st.session_state.retriever = ret
+            st.session_state.graph = kg
+            st.session_state.current_corpus = saved_corpus
+            st.session_state.kb_loaded = True
+            st.session_state.index_time = 0.05
+            st.session_state.messages = []
+            st.success(f"Loaded KB ({kg.number_of_nodes()} nodes, {kg.number_of_edges()} edges)")
+        else:
+            st.error("No saved KB found yet. Upload files and click Save first.")
+
     # Show medical quick-presets ONLY if the medical demo files are uploaded
     preset_query = None
     if any("cardiology" in name.lower() or "endocrinology" in name.lower() for name in file_names):
@@ -93,15 +123,21 @@ with st.sidebar:
             preset_query = "How can an ACE inhibitor prescribed after cardiac stent placement lead to seizures in a diabetic patient?"
 
 # Dynamic Re-indexing automatically triggers whenever uploaded files change
-if "current_corpus" not in st.session_state or st.session_state.current_corpus != raw_text:
-    with st.spinner("Indexing uploaded documents (FAISS Vector Store + NetworkX Graph)..."):
-        t_idx = time.time()
-        retriever, graph = process_corpus(raw_text)
-        st.session_state.retriever = retriever
-        st.session_state.graph = graph
-        st.session_state.index_time = round(time.time() - t_idx, 2)
-        st.session_state.current_corpus = raw_text
-        st.session_state.messages = []  # Reset chat cleanly for new documents
+# Reset kb_loaded flag if the user newly uploads files
+if uploaded_files:
+    st.session_state.kb_loaded = False
+
+# Dynamic Re-indexing automatically triggers whenever uploaded files change
+if not st.session_state.get("kb_loaded", False):
+    if "current_corpus" not in st.session_state or st.session_state.current_corpus != raw_text:
+        with st.spinner("Indexing uploaded documents (FAISS Vector Store + NetworkX Graph)..."):
+            t_idx = time.time()
+            retriever, graph = process_corpus(raw_text)
+            st.session_state.retriever = retriever
+            st.session_state.graph = graph
+            st.session_state.index_time = round(time.time() - t_idx, 2)
+            st.session_state.current_corpus = raw_text
+            st.session_state.messages = []  # Reset chat cleanly for new documents
 
 # --- TOP TELEMETRY BAR ---
 col_m1, col_m2, col_m3, col_m4 = st.columns(4)
@@ -110,6 +146,16 @@ col_m2.metric("🔵 Graph Nodes", st.session_state.graph.number_of_nodes())
 col_m3.metric("🔴 Graph Edges", st.session_state.graph.number_of_edges())
 col_m4.metric("⚡ Index Time", f"{st.session_state.get('index_time', 0.0)} s")
 st.divider()
+with st.expander("🔍 Inspect Saved Knowledge Base Triples (Structured KB Artifact)", expanded=False):
+    try:
+        with open("persistent_kb/Clinical_Drug_Interaction_KB/knowledge_graph.json", "r", encoding="utf-8") as f:
+            kb_json = json.load(f)
+        st.caption(
+            f"KB Name: **{kb_json['kb_name']}** | Stored Entities: **{kb_json['num_nodes']}** | Stored Relations: **{kb_json['num_edges']}**"
+        )
+        st.dataframe(pd.DataFrame(kb_json["triples"]), use_container_width=True)
+    except FileNotFoundError:
+        st.info("Upload your documents and click '💾 Save Current Graph as KB' in the sidebar to materialize the KB on disk.")
 
 if "messages" not in st.session_state:
     st.session_state.messages = []

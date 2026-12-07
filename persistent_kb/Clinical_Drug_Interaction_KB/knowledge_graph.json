@@ -1,0 +1,285 @@
+{
+  "kb_name": "Clinical_Drug_Interaction_KB",
+  "num_nodes": 48,
+  "num_edges": 38,
+  "nodes": [
+    "Metformin-induced Lactic Acidosis",
+    "Metabolic Encephalopathy",
+    "secondary acute seizures",
+    "diabetic cardiac patient",
+    "seizures",
+    "Lorazepam",
+    "stabilization",
+    "Levetiracetam",
+    "second-line maintenance therapy",
+    "synaptic vesicle protein 2A (SV2A)",
+    "neurotransmitter exocytosis",
+    "cardiac patients",
+    "P2Y12 inhibitors",
+    "Ticagrelor",
+    "Metformin",
+    "first-line oral biguanide medication",
+    "Type 2 Diabetes Mellitus",
+    "hepatic glucose production",
+    "peripheral insulin sensitivity",
+    "renal impairment",
+    "Metformin clearance drops",
+    "Lisinopril therapy",
+    "acute kidney injury",
+    "dye-induced nephropathy post-PCI",
+    "Reduced clearance",
+    "accumulation of Metformin",
+    "Lactic Acidosis",
+    "severe metabolic emergency",
+    "blood lactate levels exceeding 5 mmol/L",
+    "severe muscle weakness",
+    "deep rapid hyperventilation (Kussmaul breathing)",
+    "abdominal pain",
+    "acute altered mental status",
+    "Patients undergoing Percutaneous Coronary Intervention (PCI)",
+    "drug-eluting stent placement",
+    "Dual Antiplatelet Therapy (DAPT)",
+    "Aspirin",
+    "Clopidogrel",
+    "platelet activation",
+    "P2Y12 receptor",
+    "systemic dyspnea",
+    "adenosine reuptake",
+    "Patients with underlying metabolic syndrome or diabetes",
+    "Lisinopril",
+    "blood pressure management",
+    "Angiotensin-Converting Enzyme (ACE) inhibitor",
+    "Patients receiving Lisinopril",
+    "weekly renal function monitoring"
+  ],
+  "triples": [
+    {
+      "subject": "Metformin-induced Lactic Acidosis",
+      "predicate": "related_to",
+      "object": "Metabolic Encephalopathy",
+      "source": "clinical_protocol"
+    },
+    {
+      "subject": "Metabolic Encephalopathy",
+      "predicate": "related_to",
+      "object": "secondary acute seizures",
+      "source": "clinical_protocol"
+    },
+    {
+      "subject": "diabetic cardiac patient",
+      "predicate": "related_to",
+      "object": "seizures",
+      "source": "clinical_protocol"
+    },
+    {
+      "subject": "Lorazepam",
+      "predicate": "related_to",
+      "object": "stabilization",
+      "source": "clinical_protocol"
+    },
+    {
+      "subject": "Levetiracetam",
+      "predicate": "related_to",
+      "object": "second-line maintenance therapy",
+      "source": "clinical_protocol"
+    },
+    {
+      "subject": "Levetiracetam",
+      "predicate": "related_to",
+      "object": "synaptic vesicle protein 2A (SV2A)",
+      "source": "clinical_protocol"
+    },
+    {
+      "subject": "Levetiracetam",
+      "predicate": "related_to",
+      "object": "cardiac patients",
+      "source": "clinical_protocol"
+    },
+    {
+      "subject": "Levetiracetam",
+      "predicate": "related_to",
+      "object": "P2Y12 inhibitors",
+      "source": "clinical_protocol"
+    },
+    {
+      "subject": "synaptic vesicle protein 2A (SV2A)",
+      "predicate": "related_to",
+      "object": "neurotransmitter exocytosis",
+      "source": "clinical_protocol"
+    },
+    {
+      "subject": "P2Y12 inhibitors",
+      "predicate": "related_to",
+      "object": "Ticagrelor",
+      "source": "clinical_protocol"
+    },
+    {
+      "subject": "Ticagrelor",
+      "predicate": "related_to",
+      "object": "platelet activation",
+      "source": "clinical_protocol"
+    },
+    {
+      "subject": "Ticagrelor",
+      "predicate": "related_to",
+      "object": "P2Y12 receptor",
+      "source": "clinical_protocol"
+    },
+    {
+      "subject": "Ticagrelor",
+      "predicate": "related_to",
+      "object": "systemic dyspnea",
+      "source": "clinical_protocol"
+    },
+    {
+      "subject": "Ticagrelor",
+      "predicate": "related_to",
+      "object": "adenosine reuptake",
+      "source": "clinical_protocol"
+    },
+    {
+      "subject": "Metformin",
+      "predicate": "related_to",
+      "object": "first-line oral biguanide medication",
+      "source": "clinical_protocol"
+    },
+    {
+      "subject": "Metformin",
+      "predicate": "related_to",
+      "object": "Type 2 Diabetes Mellitus",
+      "source": "clinical_protocol"
+    },
+    {
+      "subject": "Metformin",
+      "predicate": "related_to",
+      "object": "hepatic glucose production",
+      "source": "clinical_protocol"
+    },
+    {
+      "subject": "Metformin",
+      "predicate": "related_to",
+      "object": "peripheral insulin sensitivity",
+      "source": "clinical_protocol"
+    },
+    {
+      "subject": "renal impairment",
+      "predicate": "related_to",
+      "object": "Metformin clearance drops",
+      "source": "clinical_protocol"
+    },
+    {
+      "subject": "Lisinopril therapy",
+      "predicate": "related_to",
+      "object": "acute kidney injury",
+      "source": "clinical_protocol"
+    },
+    {
+      "subject": "dye-induced nephropathy post-PCI",
+      "predicate": "related_to",
+      "object": "acute kidney injury",
+      "source": "clinical_protocol"
+    },
+    {
+      "subject": "Reduced clearance",
+      "predicate": "related_to",
+      "object": "accumulation of Metformin",
+      "source": "clinical_protocol"
+    },
+    {
+      "subject": "accumulation of Metformin",
+      "predicate": "related_to",
+      "object": "Lactic Acidosis",
+      "source": "clinical_protocol"
+    },
+    {
+      "subject": "Lactic Acidosis",
+      "predicate": "related_to",
+      "object": "severe metabolic emergency",
+      "source": "clinical_protocol"
+    },
+    {
+      "subject": "Lactic Acidosis",
+      "predicate": "related_to",
+      "object": "blood lactate levels exceeding 5 mmol/L",
+      "source": "clinical_protocol"
+    },
+    {
+      "subject": "Lactic Acidosis",
+      "predicate": "related_to",
+      "object": "severe muscle weakness",
+      "source": "clinical_protocol"
+    },
+    {
+      "subject": "Lactic Acidosis",
+      "predicate": "related_to",
+      "object": "deep rapid hyperventilation (Kussmaul breathing)",
+      "source": "clinical_protocol"
+    },
+    {
+      "subject": "Lactic Acidosis",
+      "predicate": "related_to",
+      "object": "abdominal pain",
+      "source": "clinical_protocol"
+    },
+    {
+      "subject": "Lactic Acidosis",
+      "predicate": "related_to",
+      "object": "acute altered mental status",
+      "source": "clinical_protocol"
+    },
+    {
+      "subject": "Patients undergoing Percutaneous Coronary Intervention (PCI)",
+      "predicate": "related_to",
+      "object": "drug-eluting stent placement",
+      "source": "clinical_protocol"
+    },
+    {
+      "subject": "Patients undergoing Percutaneous Coronary Intervention (PCI)",
+      "predicate": "related_to",
+      "object": "Dual Antiplatelet Therapy (DAPT)",
+      "source": "clinical_protocol"
+    },
+    {
+      "subject": "Dual Antiplatelet Therapy (DAPT)",
+      "predicate": "related_to",
+      "object": "Aspirin",
+      "source": "clinical_protocol"
+    },
+    {
+      "subject": "Dual Antiplatelet Therapy (DAPT)",
+      "predicate": "related_to",
+      "object": "Ticagrelor",
+      "source": "clinical_protocol"
+    },
+    {
+      "subject": "Dual Antiplatelet Therapy (DAPT)",
+      "predicate": "related_to",
+      "object": "Clopidogrel",
+      "source": "clinical_protocol"
+    },
+    {
+      "subject": "Patients with underlying metabolic syndrome or diabetes",
+      "predicate": "related_to",
+      "object": "Lisinopril",
+      "source": "clinical_protocol"
+    },
+    {
+      "subject": "Lisinopril",
+      "predicate": "related_to",
+      "object": "blood pressure management",
+      "source": "clinical_protocol"
+    },
+    {
+      "subject": "Lisinopril",
+      "predicate": "related_to",
+      "object": "Angiotensin-Converting Enzyme (ACE) inhibitor",
+      "source": "clinical_protocol"
+    },
+    {
+      "subject": "Patients receiving Lisinopril",
+      "predicate": "related_to",
+      "object": "weekly renal function monitoring",
+      "source": "clinical_protocol"
+    }
+  ]
+}

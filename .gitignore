@@ -1,6 +1,16 @@
-﻿venv/
+﻿# Environment variables & API keys (NEVER push .env)
 .env
-__pycache__/
 *.pyc
-.DS_Store
 *.html
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/

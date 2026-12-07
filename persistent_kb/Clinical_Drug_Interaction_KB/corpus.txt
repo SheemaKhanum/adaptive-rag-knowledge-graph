@@ -1,0 +1,66 @@
+
+--- Start of neurology_emergency.pdf ---
+================================================================================
+       NEUROLOGY EMERGENCY & METABOLIC ENCEPHALOPATHY PROTOCOL
+================================================================================
+SECTION 1: METABOLIC ENCEPHALOPATHY & SEIZURE RISK
+--------------------------------------------------------------------------------
+Acute altered mental status resulting from severe metabolic emergencies—such as 
+Metformin-induced Lactic Acidosis—can progress to Metabolic Encephalopathy and 
+secondary acute seizures.
+When a diabetic cardiac patient presents with seizures secondary to severe 
+metabolic acidosis, immediate stabilization with intravenous Lorazepam is 
+initiated. 
+SECTION 2: MAINTENANCE ANTI-SEIZURE THERAPY
+--------------------------------------------------------------------------------
+If seizures recur following emergency stabilization with Lorazepam, second-line 
+maintenance therapy with Levetiracetam is administered. 
+Levetiracetam binds to the synaptic vesicle protein 2A (SV2A) to inhibit 
+neurotransmitter exocytosis. Unlike other anti-seizure medications, 
+Levetiracetam is preferred in cardiac patients because it does not interact with
+P2Y12 inhibitors like Ticagrelor or cause cardiac arrhythmias.
+
+
+--- Start of endocrine_diabetes.pdf ---
+================================================================================
+         ENDOCRINOLOGY & METABOLIC DISORDERS CLINICAL PROTOCOL
+================================================================================
+SECTION 1: TYPE 2 DIABETES & METFORMIN PHARMACOTHERAPY
+--------------------------------------------------------------------------------
+Metformin is the gold-standard first-line oral biguanide medication used to 
+treat Type 2 Diabetes Mellitus by lowering hepatic glucose production and 
+improving peripheral insulin sensitivity.
+However, in patients with cardiac disease who experience renal impairment (such 
+as acute kidney injury from Lisinopril therapy or dye-induced nephropathy 
+post-PCI), Metformin clearance drops rapidly. Reduced clearance leads to the 
+accumulation of Metformin in the bloodstream, triggering Lactic Acidosis.
+SECTION 2: LACTIC ACIDOSIS CLINICAL PRESENTATION
+--------------------------------------------------------------------------------
+Lactic Acidosis is a severe metabolic emergency characterized by blood lactate 
+levels exceeding 5 mmol/L. Clinical symptoms include severe muscle weakness, 
+deep rapid hyperventilation (Kussmaul breathing), abdominal pain, and acute 
+altered mental status.
+
+
+--- Start of cardiology_patient_care.pdf ---
+================================================================================
+           CARDIOVASCULAR MEDICINE & STENT PLACEMENT GUIDELINES
+================================================================================
+SECTION 1: CORONARY ARTERY DISEASE & STENT PLACEMENT
+--------------------------------------------------------------------------------
+Patients undergoing Percutaneous Coronary Intervention (PCI) with drug-eluting 
+stent placement are routinely prescribed Dual Antiplatelet Therapy (DAPT) 
+consisting of Aspirin combined with a P2Y12 inhibitor such as Ticagrelor or 
+Clopidogrel. 
+Ticagrelor inhibits platelet activation by selectively targeting the P2Y12 
+receptor. However, Ticagrelor is known to cause systemic dyspnea (shortness of 
+breath) by inhibiting adenosine reuptake in central and peripheral neurons.
+SECTION 2: HYPERTENSION AND RENAL MONITORING
+--------------------------------------------------------------------------------
+Patients with underlying metabolic syndrome or diabetes who undergo cardiac 
+stenting are typically co-prescribed Lisinopril for blood pressure management. 
+Lisinopril is an Angiotensin-Converting Enzyme (ACE) inhibitor. 
+Patients receiving Lisinopril alongside oral antidiabetic agents must undergo 
+weekly renal function monitoring (serum creatinine and blood urea nitrogen) to 
+prevent acute renal impairment.
+
